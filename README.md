@@ -4,6 +4,7 @@ Design assets for SoulAudio — type, and whatever comes next.
 
 ## Contents
 
+- **[`logo/`](logo/)** — the SoulAudio brand mark (SVG + PNG + Affinity source).
 - **[`fonts/`](fonts/)** — type.
   - **[`soul-audio-hand-drawn/`](fonts/soul-audio-hand-drawn/)** — the hand-drawn
     marker display face used in the Soul Player wordmark. Ships OTF, TTF, WOFF2,
