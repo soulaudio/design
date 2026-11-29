@@ -34,3 +34,16 @@ pip install -r requirements.txt
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the build/test workflow and
 conventions.
+
+## License
+
+Open to reuse, with the brand reserved:
+
+- **Code** (`fonts/tools/`, `scripts/`): [Apache License 2.0](LICENSE).
+- **Font** (`fonts/soul-audio-hand-drawn/`): [SIL Open Font License 1.1](fonts/soul-audio-hand-drawn/OFL.txt).
+- **Brand** (the "Soul Audio" name and logo in `logo/` and `docs/`): trademark of
+  datadir s.r.o., all rights reserved. Not covered by the licenses above. See
+  [`TRADEMARK.md`](TRADEMARK.md).
+
+Copyright 2026 Soul Audio (datadir s.r.o.). Open-source code is not an open
+brand: neither license grants trademark rights. See the [`NOTICE`](NOTICE).

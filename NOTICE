@@ -1,0 +1,19 @@
+Soul Audio Design
+Copyright 2026 Soul Audio (datadir s.r.o.)
+
+Licensing summary (see README.md and TRADEMARK.md for the full picture):
+
+- Code (fonts/tools/, scripts/, and anything else not noted below) is licensed
+  under the Apache License, Version 2.0. See LICENSE.
+
+- The "Soul Audio Hand Drawn" font (fonts/soul-audio-hand-drawn/) is licensed
+  under the SIL Open Font License, Version 1.1. See its OFL.txt. "Soul Audio
+  Hand Drawn" is a Reserved Font Name under that license.
+
+- "Soul Audio", the Soul Audio name, and the Soul Audio logo / brand mark
+  (logo/ and docs/soul-mark-*) are trademarks of datadir s.r.o. All rights
+  reserved. They are NOT licensed under the Apache License or the OFL. See
+  TRADEMARK.md.
+
+Open-source code is not an open brand. Neither the Apache License (Section 6)
+nor the OFL grants any trademark rights.

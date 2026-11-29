@@ -34,3 +34,10 @@ colour via a CSS mask (as the Soul Player site does with its `.mark`):
 
 Keep clear space around the mark of at least the width of its lower stroke. Don't
 recolour it (use the black or white variant), stretch it, or add effects.
+
+## License
+
+The Soul Audio logo is a **trademark** of datadir s.r.o. All rights reserved. It
+is not covered by the repo's Apache license or the font's OFL. You may show the
+unmodified mark to refer to Soul Audio; you may not modify it or use it as your
+own brand. See [`../TRADEMARK.md`](../TRADEMARK.md).
