@@ -1,0 +1,11 @@
+# Shell scripts must stay LF so the git hooks run on every platform.
+*.sh text eol=lf
+
+# Binary assets: don't diff or line-ending-normalize them.
+*.png  binary
+*.woff binary
+*.woff2 binary
+*.otf  binary
+*.ttf  binary
+*.af   binary
+*.pdf  binary

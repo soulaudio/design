@@ -1,0 +1,21 @@
+# Git hooks for the Soul Audio Design repo. Requires the lefthook binary;
+# enable per clone with `lefthook install`.
+
+# Commit-message policy: Conventional Commits + a clean history (no AI /
+# attribution trailers). `{1}` is the commit-message file git passes in.
+commit-msg:
+  commands:
+    policy:
+      run: sh scripts/commit-msg.sh {1}
+
+pre-commit:
+  parallel: true
+  commands:
+    # Prose style: no em dashes. It is a grep, so it costs nothing, and a rule
+    # nothing checks decays.
+    em-dashes:
+      run: sh scripts/check-em-dashes.sh
+    # Catch broken Python before it lands (no deps needed).
+    py-syntax:
+      glob: "*.py"
+      run: python -m py_compile {staged_files}
