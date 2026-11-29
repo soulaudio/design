@@ -34,4 +34,4 @@ the font must be released under a different name (OFL.txt, condition 3).
 
 ## Questions
 
-Email hello@soulaudio.co for permission or clarification.
+Email hello@datadir.co for permission or clarification.
