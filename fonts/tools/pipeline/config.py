@@ -13,19 +13,19 @@ class Config:
     # the flat letters' baseline/cap to LOOK the same size. Research: ~2-3% for round,
     # more (~3-5%) for pointed apexes, applied at the pointed extreme (apex-up -> top,
     # apex-down -> bottom). [Overshoot (typography); Typographic Illusions]
-    round_overshoot: int = 18   # ~2.6% of cap — both top & bottom for O C G Q S U 0
-    point_overshoot: int = 10   # ~1.4% — this marker hand's apexes are BLUNT (not sharp
+    round_overshoot: int = 18   # ~2.6% of cap, both top & bottom for O C G Q S U 0
+    point_overshoot: int = 10   # ~1.4%, this marker hand's apexes are BLUNT (not sharp
     #                             geometric points), so the usual 3%+ made A/Y read taller
     #                             than the flat caps. Kept small so apexes sit ~on the cap.
-    # only the CLEAR apexes — M/N corners are soft in this marker hand, so they stay flat
+    # only the CLEAR apexes, M/N corners are soft in this marker hand, so they stay flat
     point_top: set = field(default_factory=lambda: set("AYX"))       # apex/corner up
     point_bottom: set = field(default_factory=lambda: set("VWX"))    # apex/corner down
-    # trace grit — ALL NATURAL from the scans (the bilevel shapes are full of dry-brush
+    # trace grit, ALL NATURAL from the scans (the bilevel shapes are full of dry-brush
     # texture: ragged edges + interior marker-skip pinholes). turdsize=1 keeps those
     # real pinholes (turdsize=40 erased them); alphamax=0 keeps the raw jagged edges.
     turdsize: int = 1
     alphamax: float = 0.0
-    # synthetic distress is OFF — texture must come from the scans, not be faked. The
+    # synthetic distress is OFF, texture must come from the scans, not be faked. The
     # distress() tool still exists as an opt-in knob (0 = off), but we don't use it.
     grit_distress: float = 0.0
     # embolden 2nd-SVG glyphs (px bitmap dilation): J and 0 were drawn with a lighter
@@ -51,13 +51,13 @@ class Config:
     # every glyph carries roughly even *visual* whitespace, not even bbox gaps.
     optical_spacing: bool = True
     space_target: int = 92    # target visual whitespace per side (units). Tuned against
-    #                           Comic Sans / Segoe Print — straight-letter words (HAMBURGER)
+    #                           Comic Sans / Segoe Print, straight-letter words (HAMBURGER)
     #                           read loose above this; sits between Comic (tight) and Segoe.
     space_depth: int = 260    # how deep (units) to measure ink inset; caps concavities
-    space_min: int = 54       # floor — diagonals (A V W Y) need real breathing room,
+    space_min: int = 54       # floor, diagonals (A V W Y) need real breathing room,
     #                           not the near-collision the old 34 gave AY etc.
     space_max: int = 130      # ceiling
-    round_tighten: int = 16   # extra tuck for round glyphs (O C G Q S 0) — they read
+    round_tighten: int = 16   # extra tuck for round glyphs (O C G Q S 0), they read
     #                           loose at the area-spacing default when set side by side
     word_space: float = 0.47  # space advance as fraction of cap. All-caps has no
     #                           ascenders/descenders to shape words, so a generous word
@@ -72,7 +72,7 @@ class Config:
         "TY": -40, "YT": -40, "VY": -30, "YV": -30,
         "KA": -35, "KY": -30, "WY": -40, "YW": -40,
         "AO": -20, "OA": -15})
-    # per-glyph ink shift (font units, +=right) INSIDE the advance box — rebalances
+    # per-glyph ink shift (font units, +=right) INSIDE the advance box, rebalances
     # left/right sidebearings to centre straight/round letters in the H/O control
     # test. Produced by scripts/tune_spacing.py; advance is unchanged.
     sidebearing_adjust: dict = field(default_factory=dict)

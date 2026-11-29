@@ -1,7 +1,7 @@
 """Reusable, geometry-exact visualization kit for the font.
 
 Everything here renders from the SAME contours the font is built from
-(build/glyphs.json, in font units, 1000 upm) — so what you see is 1:1 with the
+(build/glyphs.json, in font units, 1000 upm), so what you see is 1:1 with the
 actual model, not a canvas `measureText` approximation. Output is SVG in
 millimetre user units with a real mm ruler on the top and left edges, so the
 glyphs display at a true physical size (cap height = `cap_mm`) and spacing can
@@ -72,7 +72,7 @@ def apply_shift(data, shifts):
 
 
 def load_tuned(cfg, path="build/glyphs.json"):
-    """load_glyphs + apply cfg.sidebearing_adjust — i.e. exactly what the font is
+    """load_glyphs + apply cfg.sidebearing_adjust, i.e. exactly what the font is
     built from. Use this for any view/metric that must match the shipped font."""
     return apply_shift(load_glyphs(path), getattr(cfg, "sidebearing_adjust", None))
 
@@ -161,7 +161,7 @@ def _flatten(contours):
 
 def pair_fit(placed, cap, over, S=0.5):
     """Rasterize the exact outlines and return, for each ADJACENT glyph pair,
-    the real nearest-ink gap (font units) and whitespace area — the metric that
+    the real nearest-ink gap (font units) and whitespace area, the metric that
     actually predicts how the word reads (grouping). Vectorized with numpy."""
     import numpy as np
     from PIL import Image, ImageDraw
@@ -200,7 +200,7 @@ def pair_fit(placed, cap, over, S=0.5):
 
 def raster_word(text, data, cfg, cap_px=180, pad=40):
     """Rasterize the exact outlines of `text` to a grayscale PIL image (black ink
-    on white) — the basis for the squint (blur) and upside-down validations."""
+    on white), the basis for the squint (blur) and upside-down validations."""
     from PIL import Image, ImageDraw
     cap = data["cap_height"]
     over = max(cfg.point_overshoot, cfg.round_overshoot)
@@ -362,7 +362,7 @@ def render_svg(text, data, cfg, *, cap_mm=18.0, style=None,
         d = _path_d(p.contours, (lambda ux, pen=p.pen: X(pen + ux)), Y)
         e.append(f'<path d="{d}" fill="{st.ink}"/>')
 
-    # ---- nearest-ink-gap labels (mm) — the metric that predicts how the word
+    # ---- nearest-ink-gap labels (mm), the metric that predicts how the word
     # reads. Even reading wants even gaps; red/amber flag the outliers. ----
     if show_gaps and len(placed) > 1:
         fits = pair_fit(placed, cap, over)

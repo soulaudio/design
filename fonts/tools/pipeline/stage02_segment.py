@@ -82,7 +82,7 @@ def filter_noise(boxes: list, height_frac: float = 0.55) -> list:
     """Isolate letter blobs from specks and border lines.
 
     Letters all share roughly the cap height, so height (not area) is the robust
-    signal — area would wrongly drop thin glyphs like I or 1. We first drop
+    signal, area would wrongly drop thin glyphs like I or 1. We first drop
     line/border components by aspect ratio, then keep blobs whose height is at
     least `height_frac` of the tallest remaining (letter) blob.
     """

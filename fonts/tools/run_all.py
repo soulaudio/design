@@ -17,9 +17,9 @@ def run():
     traced = write_sources(glyph_dir, cfg)
     pngs = {p.stem: p for p in glyph_dir.glob("*.png")}
     normalize_all(traced, pngs, cfg)
-    # 05 build, 06 audit — read the canonical serialized glyph table from disk
+    # 05 build, 06 audit, read the canonical serialized glyph table from disk
     data = json.loads(Path("build/glyphs.json").read_text())
-    # punctuation (hyphen/period/comma/colon) from the 2nd SVG — sized/placed separately
+    # punctuation (hyphen/period/comma/colon) from the 2nd SVG, sized/placed separately
     for name, g in build_punctuation(cfg).items():
         data["glyphs"][name] = {"advance": g["advance"], "src": g["src"],
                                 "contours": [c.points for c in g["contours"]]}
@@ -28,7 +28,7 @@ def run():
     # shift ink inside the advance box, advance unchanged. See tune_spacing.py.
     # glyphs.json is the canonical UNSHIFTED table (letters + punctuation, as
     # drawn). The sidebearing tuning lives in Config and is applied identically by
-    # the font build (here), the viz and the metrics — via vizkit.apply_shift —
+    # the font build (here), the viz and the metrics, via vizkit.apply_shift,
     # so they can never disagree. (Keeping glyphs.json unshifted also means the
     # tuner can re-measure from a stable base.)
     Path("build/glyphs.json").write_text(json.dumps(data))

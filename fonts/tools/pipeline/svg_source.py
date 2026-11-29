@@ -142,7 +142,7 @@ def segment_cells(svg_text, rows, dilate=8):
 def _assign_subpaths(svg_text, cells, margin=12):
     """Assign every subpath to a letter cell by centroid. Because the glyphs are
     slanted their cell bboxes overlap, so among the cells that contain the centroid
-    we pick the one whose CENTER is nearest (not just the first match) — otherwise a
+    we pick the one whose CENTER is nearest (not just the first match), otherwise a
     thin glyph like I loses its stroke to an overlapping neighbour. Returns
     {(char,occ): [subpath]}."""
     centers = [((x0 + x1) / 2, (y0 + y1) / 2) for _, _, (x0, y0, x1, y1) in cells]
@@ -282,7 +282,7 @@ def extract_second(cfg=None):
         if not contours:
             continue
         if name == "period":
-            # the SVG balls are hand-drawn OPEN circles — fill solid for a real dot
+            # the SVG balls are hand-drawn OPEN circles, fill solid for a real dot
             from scipy.ndimage import binary_fill_holes
             mask = binary_fill_holes(bm < 128)
             bm = np.where(mask, 0, 255).astype(np.uint8)
@@ -300,7 +300,7 @@ def extract_second(cfg=None):
 
 def _rasterize_contours(contours):
     """Render these contours (pixel units, already carrying a RASTER_PAD leading pad)
-    to a clean ink=0/white=255 bitmap whose pixel coords MATCH the contour coords —
+    to a clean ink=0/white=255 bitmap whose pixel coords MATCH the contour coords,
     so body_bbox measured on the bitmap aligns with the contours. No neighbour bleed."""
     xs = []
     ys = []

@@ -1,11 +1,11 @@
 """Integrated spacing report + visual dashboard.
 
 Run as part of run_all (after the font is built): writes
-  build/spacing_report.json  — machine-readable metrics (CI / history)
-  build/spacing_report.html  — the dashboard: scorecard, per-letter imbalance
+  build/spacing_report.json , machine-readable metrics (CI / history)
+  build/spacing_report.html , the dashboard: scorecard, per-letter imbalance
                                table, control-string battery, kern words,
                                pangram, brand, and the squint + upside-down
-                               validations — all 1:1 with the shipped font.
+                               validations, all 1:1 with the shipped font.
 
 Everything renders from load_tuned(cfg) so the dashboard IS the font.
 """
@@ -18,7 +18,7 @@ from pipeline.spacing_metrics import (control_imbalance, summary, word_gaps,
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# one string per line, grouped — the standard control-string battery for a
+# one string per line, grouped, the standard control-string battery for a
 # caps-only face (controls H + O), plus kern-stress words, pangram and brand.
 GROUPS = [
     ("Calibrate", ["HHHH OOOO HOHO"]),
@@ -70,17 +70,17 @@ def _scorecard(m):
     read = s.get("reading_rms_mm", 0)
     spacing_ok = s["n_flagged"] == 0
     read_ok = read < 1.5   # realistic for a diagonal-heavy marker hand
-    worst = ", ".join(f"{w} {r}" for w, r in s.get("worst_words", [])[:4]) or "—"
+    worst = ", ".join(f"{w} {r}" for w, r in s.get("worst_words", [])[:4]) or "none"
     return (f'<div class="cards">'
             f'<div class="card" style="border-left:4px solid {_pill(read_ok)}"><b>{read:.2f}mm</b>'
-            f'<span>READING evenness — pair-gap RMS in words (kern on) · &lt;1.5 = even</span></div>'
+            f'<span>READING evenness, pair-gap RMS in words (kern on) · &lt;1.5 = even</span></div>'
             f'<div class="card" style="border-left:4px solid {_pill(spacing_ok)}"><b>{s["gap_rms"]}u</b>'
-            f'<span>SPACING — straight-letter H/O imbalance (kern off) · &lt;5 = centred</span></div>'
+            f'<span>SPACING, straight-letter H/O imbalance (kern off) · &lt;5 = centred</span></div>'
             f'<div class="card" style="border-left:4px solid {_pill(spacing_ok)}"><b>{s["n_flagged"]}</b>'
             f'<span>letters off-centre ({flagged})</span></div>'
             f'</div>'
-            f'<p class="sub" style="margin:-10px 0 18px">hardest words (mm RMS): {worst} '
-            f'— diagonal-heavy words (all-apex letters) are the floor of what kerning can even</p>')
+            f'<p class="sub" style="margin:-10px 0 18px">hardest words (mm RMS): {worst}. '
+            f'Diagonal-heavy words (all-apex letters) are the floor of what kerning can even</p>')
 
 
 def _table(m):
@@ -90,7 +90,7 @@ def _table(m):
     for r in m["letters"]:
         imb = r["gap_imb_mm"]
         if r["diagonal"]:
-            # structural asymmetry — not a sidebearing defect; evened by kerning
+            # structural asymmetry, not a sidebearing defect; evened by kerning
             # (see the green READING score). Neutral, not alarming red.
             col = "#8a93a3"
             kind = "diagonal · by shape → kerning"
@@ -116,7 +116,7 @@ def _stale_banner(m):
         return ""
     return ('<div style="background:#fff3cd;border:1px solid #e0a93b;border-radius:10px;'
             'padding:12px 16px;margin:0 0 16px;color:#7a5a00;font-size:13px">'
-            '⚠ <b>build/glyphs.json looks stale</b> — the straight-letter imbalance is far '
+            '⚠ <b>build/glyphs.json looks stale</b>, the straight-letter imbalance is far '
             'above the tuned ~0.7u, so this report may not reflect the shipped font. '
             'Run <code>python run_all.py</code> and regenerate.</div>')
 
@@ -134,9 +134,9 @@ def build_html(cfg, cap_mm=13.0):
     for w in VALIDATE:
         vals.append(
             f'<div class="vrow"><div class="svgwrap">{render_svg(w, data, cfg, cap_mm=cap_mm, title=w)}</div>'
-            f'<figure><img src="{squint_uri(w, data, cfg)}"><figcaption>squint — even grey = even spacing</figcaption></figure>'
-            f'<figure><img src="{flip_uri(w, data, cfg)}"><figcaption>upside-down — gaps as shape</figcaption></figure></div>')
-    html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Soulaudio Grit — spacing report</title><style>
+            f'<figure><img src="{squint_uri(w, data, cfg)}"><figcaption>squint, even grey = even spacing</figcaption></figure>'
+            f'<figure><img src="{flip_uri(w, data, cfg)}"><figcaption>upside-down, gaps as shape</figcaption></figure></div>')
+    html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Soulaudio Grit, spacing report</title><style>
 body{{margin:0;background:#ecebe6;color:#1c1b19;font-family:ui-monospace,SFMono-Regular,monospace}}
 .page{{max-width:1500px;margin:0 auto;padding:28px 30px 80px}}
 h1{{font-size:20px;margin:0 0 4px}} .sub{{color:#888;font-size:12px;margin:0 0 20px}}
@@ -154,7 +154,7 @@ td.L{{font-weight:700;font-size:14px;width:38px}} small{{color:#999}}
 .vrow{{display:flex;gap:20px;align-items:center;flex-wrap:wrap}} figure{{margin:0}}
 figure img{{display:block;max-height:88px}} figcaption{{font-size:10px;color:#999;margin-top:3px;max-width:300px}}
 </style></head><body><div class="page">
-<h1>Soulaudio Grit — spacing report</h1>
+<h1>Soulaudio Grit, spacing report</h1>
 <p class="sub">1:1 with the shipped font · mm ruler · control-string method (Tracy) · squint + upside-down validation</p>
 {_stale_banner(m)}
 {_scorecard(m)}
@@ -173,7 +173,7 @@ def report(cfg, out_dir="build"):
     (out / "spacing_report.json").write_text(json.dumps(m, indent=2))
     s = m["summary"]
     if s["gap_rms"] > STALE_THRESHOLD:
-        print(f"  WARNING: gap_rms={s['gap_rms']}u >> expected ~0.7u — build/glyphs.json "
+        print(f"  WARNING: gap_rms={s['gap_rms']}u >> expected ~0.7u, build/glyphs.json "
               f"is likely STALE; run `python run_all.py` before trusting this.")
     print(f"spacing report: gap_rms={s['gap_rms']}u  reading={s.get('reading_rms_mm')}mm  "
           f"flagged={s['flagged'] or 'none'} -> build/spacing_report.html")

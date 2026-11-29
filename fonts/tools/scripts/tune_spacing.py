@@ -1,4 +1,4 @@
-"""Iterative spacing tuner — the convergence loop behind "N iterations".
+"""Iterative spacing tuner, the convergence loop behind "N iterations".
 
 Centres each straight/round letter in the H/O control test by shifting its ink
 inside its advance box (advance unchanged), damped, for N rounds. Diagonals are

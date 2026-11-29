@@ -4,7 +4,7 @@ numbers match what the eye sees in the squint test.
 
 Caps-only face -> controls are H (straight) and O (round). A well-spaced letter
 sits centred in `H_H` and `O_O`: equal nearest-gap AND equal white area on both
-sides. Diagonals (A V W Y ...) are inherently lopsided by nearest-gap — that is
+sides. Diagonals (A V W Y ...) are inherently lopsided by nearest-gap, that is
 kerning territory, flagged separately.
 """
 import copy
@@ -13,7 +13,7 @@ from pipeline.vizkit import layout, pair_fit, shift_contours_x, apply_shift  # n
 
 
 def _kernfree(cfg):
-    """A cfg clone with kerning removed — the control-string method validates
+    """A cfg clone with kerning removed, the control-string method validates
     SPACING (sidebearings), which is done before kerning. Kerning is a per-pair
     layer measured separately by word_evenness."""
     c = copy.copy(cfg)
@@ -21,7 +21,7 @@ def _kernfree(cfg):
     return c
 
 
-# letters whose nearest-gap asymmetry is structural (open side) — judged by AREA,
+# letters whose nearest-gap asymmetry is structural (open side), judged by AREA,
 # not by nearest-gap, and corrected with kerning rather than sidebearings.
 DIAGONAL = set("AVWXYTLKZ")
 
@@ -80,7 +80,7 @@ CORPUS = [
 
 def word_evenness(data, cfg, corpus=None):
     """RMS deviation of adjacent-pair nearest-gaps from each word's own mean gap
-    (font units). This is the 'does it READ even' score — low = even rhythm, the
+    (font units). This is the 'does it READ even' score, low = even rhythm, the
     real target. Returns (rms, worst_words)."""
     corpus = corpus or CORPUS
     devs = []

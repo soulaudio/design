@@ -34,7 +34,7 @@ def check(path):
     for t in REQ_TABLES:
         if t not in f:
             errs.append(f"missing required table: {t}")
-    # name table — the records whose absence = "not a valid font file"
+    # name table, the records whose absence = "not a valid font file"
     names = {r.nameID for r in f["name"].names} if "name" in f else set()
     for nid, label in REQ_NAME_IDS.items():
         if nid not in names:
@@ -96,8 +96,8 @@ def main():
             print(f"        ERROR: {e}")
         for w in warns:
             print(f"        warn:  {w}")
-    print("\n" + ("ALL FONTS VALID — installable + web-ready."
-                  if allok else "VALIDATION FAILED — see errors above."))
+    print("\n" + ("ALL FONTS VALID, installable + web-ready."
+                  if allok else "VALIDATION FAILED, see errors above."))
     sys.exit(0 if allok else 1)
 
 

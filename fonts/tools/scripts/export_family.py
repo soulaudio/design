@@ -18,7 +18,7 @@ WEB = "SoulAudioHandDrawn"                                      # CSS family nam
 FAMILY = "Soul Audio Hand Drawn"                                # human name
 SRC = {ext: ROOT / "build" / f"SoulaudioGrit.{ext}" for ext in ("otf", "ttf", "woff2", "woff")}
 
-CSS = f"""/* {FAMILY} — bulletproof @font-face (WOFF2 + WOFF; EOT/SVG obsolete).
+CSS = f"""/* {FAMILY}, bulletproof @font-face (WOFF2 + WOFF; EOT/SVG obsolete).
    Caps-only display face: uppercase at render time. */
 @font-face {{
   font-family: "{WEB}";
@@ -43,7 +43,7 @@ CSS = f"""/* {FAMILY} — bulletproof @font-face (WOFF2 + WOFF; EOT/SVG obsolete
 def main():
     for ext, src in SRC.items():
         if not src.exists():
-            raise SystemExit(f"missing {src} — run `python run_all.py` first")
+            raise SystemExit(f"missing {src}, run `python run_all.py` first")
     sub = {"otf": "otf", "ttf": "ttf", "woff2": "webfonts", "woff": "webfonts"}
     for ext, src in SRC.items():
         dst = FAM / "fonts" / sub[ext] / f"{STEM}.{ext}"
@@ -65,12 +65,12 @@ body {{ margin:0; background:#f4f3ef; color:#1a1917; font-family:ui-monospace,mo
 .hero {{ font-size:110px; line-height:1; margin:0; }} .row {{ font-size:40px; margin:6px 0; }}
 .small {{ font-size:20px; color:#333; }}
 </style></head><body><div class="wrap">
-<p class="lbl">{FAMILY} — WOFF2 · WOFF · TTF · OTF</p>
+<p class="lbl">{FAMILY}, WOFF2 · WOFF · TTF · OTF</p>
 <div class="sg hero">Soul Player</div>
 <p class="lbl">PANGRAM</p><div class="sg row">The quick brown fox jumps over the lazy dog</div>
 <p class="lbl">GLYPHS</p><div class="sg row">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
 <div class="sg row">0 1 2 3 4 5 6 7 8 9 &nbsp; . , - :</div>
-<p class="lbl">IN USE</p><div class="sg small">NOW PLAYING — TRACK 3 OF 12 · 24-BIT: 96 KHZ · VOL. 80%</div>
+<p class="lbl">IN USE</p><div class="sg small">NOW PLAYING, TRACK 3 OF 12 · 24-BIT: 96 KHZ · VOL. 80%</div>
 </div></body></html>""", encoding="utf-8")
     print("  web/stylesheet.css\n  web/demo.html")
 

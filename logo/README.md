@@ -1,6 +1,6 @@
 # Logo
 
-The Soul Audio brand mark — a hand-drawn waveform emblem, same marker aesthetic as
+The Soul Audio brand mark, a hand-drawn waveform emblem, same marker aesthetic as
 the [Soul Audio Hand Drawn](../fonts/soul-audio-hand-drawn/) font. It sits beside
 the wordmark in the Soul Player lockup.
 
@@ -14,7 +14,7 @@ the wordmark in the Soul Player lockup.
 | `png/soulaudio-logo-white.png` | raster (transparent) | dark backgrounds |
 | `source/soulaudio-logo.af` | Affinity Designer | editable master |
 
-Prefer the **SVG** everywhere it's supported — it's resolution-independent. The
+Prefer the **SVG** everywhere it's supported, it's resolution-independent. The
 PNGs are high-resolution exports on a transparent background for raster contexts.
 `source/soulaudio-logo.af` is the editable source.
 

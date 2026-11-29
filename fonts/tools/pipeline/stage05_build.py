@@ -58,7 +58,7 @@ def build_fonts(data: dict, cfg: Config, out_dir: Path) -> dict:
     names = [".notdef"] + sorted(glyphs)
     asc, desc = _vmetrics(cfg)
     ps = cfg.family_name.replace(" ", "") + "-Regular"
-    # ALL required name records — Windows rejects a font missing the full name (ID 4):
+    # ALL required name records, Windows rejects a font missing the full name (ID 4):
     # "not a valid font file".
     name_table = {
         "familyName": cfg.family_name,                        # 1
@@ -117,7 +117,7 @@ def build_fonts(data: dict, cfg: Config, out_dir: Path) -> dict:
     fw.flavor = "woff"
     fw.save(woff)
 
-    # EOT / SVG fonts are intentionally NOT built — obsolete (no modern browser
+    # EOT / SVG fonts are intentionally NOT built, obsolete (no modern browser
     # needs them; they only bloat the set). WOFF2+WOFF cover the web; OTF+TTF are
     # for desktop install.
     return {"otf": otf, "ttf": ttf, "woff2": woff2, "woff": woff}

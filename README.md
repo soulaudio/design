@@ -10,16 +10,16 @@
 
 # Soul Audio Design
 
-Design assets for Soul Audio — the brand mark, type, and whatever comes next.
+Design assets for Soul Audio, the brand mark, type, and whatever comes next.
 
 ## Contents
 
-- **[`logo/`](logo/)** — the Soul Audio brand mark (SVG + PNG + Affinity source).
-- **[`fonts/`](fonts/)** — type.
-  - **[`soul-audio-hand-drawn/`](fonts/soul-audio-hand-drawn/)** — the hand-drawn
+- **[`logo/`](logo/)**, the Soul Audio brand mark (SVG + PNG + Affinity source).
+- **[`fonts/`](fonts/)**, type.
+  - **[`soul-audio-hand-drawn/`](fonts/soul-audio-hand-drawn/)**, the hand-drawn
     marker display face used in the Soul Player wordmark. Ships OTF, TTF, WOFF2,
     and WOFF plus a ready-to-use web kit.
-  - **[`tools/`](fonts/tools/)** — the Python build pipeline (SVG → fonts) and the
+  - **[`tools/`](fonts/tools/)**, the Python build pipeline (SVG → fonts) and the
     spacing test / visualize / tune suite.
 
 ## Build

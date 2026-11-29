@@ -31,9 +31,9 @@ the released files into `fonts/<family>/{fonts,web}/` (committed). See
 
 ## Spacing
 
-Getting letter spacing right is the fiddly part. The full workflow — the
+Getting letter spacing right is the fiddly part. The full workflow, the
 control-string method, the squint & upside-down validations, the area/nearest-gap
-metrics, and the iterative sidebearing + kerning tuners — lives in
+metrics, and the iterative sidebearing + kerning tuners, lives in
 `fonts/tools/README.md`. Before committing a spacing change, keep **both
 scorecards green** in `fonts/tools/build/spacing_report.html`.
 
@@ -43,8 +43,8 @@ scorecards green** in `fonts/tools/build/spacing_report.html`.
 - **No tool/AI attribution** in commits, PR titles, or code (no "Claude", "AI",
   "co-authored", "generated with", etc.).
 - Don't commit `fonts/tools/build/` (regenerated) or `.claude/` (local agent
-  config — it's gitignored).
-- **New font family:** follow the `soul-audio-hand-drawn/` layout — `sources/`,
+  config, it's gitignored).
+- **New font family:** follow the `soul-audio-hand-drawn/` layout, `sources/`,
   `fonts/{otf,ttf,webfonts}/`, `web/`, plus `OFL.txt`, `AUTHORS.txt`, `README.md`.
 
 ## License

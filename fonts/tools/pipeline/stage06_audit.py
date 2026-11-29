@@ -50,7 +50,7 @@ def audit(data, ttf_path, out_dir, cfg=None):
     cfg = cfg or Config()
     out_dir = Path(out_dir)
     rows = compute_metrics_rows(data)
-    lines = ["# Soulaudio Grit — audit", "",
+    lines = ["# Soulaudio Grit, audit", "",
              f"units/em {data['units_per_em']}, cap {data['cap_height']}, "
              f"italic {data['italic_angle']:.1f}°", "",
              "| glyph | adv | lsb | rsb | width | bottom | top |",

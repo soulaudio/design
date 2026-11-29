@@ -1,4 +1,4 @@
-"""Generate build/specimen.html — a self-contained type specimen with the built
+"""Generate build/specimen.html, a self-contained type specimen with the built
 WOFF2 embedded as a data URI. Run after a build: `python scripts/make_specimen.py`.
 Serve with `python -m http.server` from build/ to view in a browser.
 """
@@ -12,7 +12,7 @@ def make(out="build/specimen.html", woff2="build/SoulaudioGrit.woff2"):
     b64 = base64.b64encode((ROOT / woff2).read_bytes()).decode()
     html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Soulaudio Grit — specimen</title><style>
+<title>Soulaudio Grit, specimen</title><style>
 @font-face {{ font-family:'Soulaudio Grit'; src:url(data:font/woff2;base64,{b64}) format('woff2'); font-display:block; }}
 :root {{ --bg:#f4f3ef; --ink:#17161a; --muted:#8a8780; --line:#e2e0d9; --card:#fffefb; }}
 @media (prefers-color-scheme: dark) {{ :root {{ --bg:#141317; --ink:#f3f1ea; --muted:#817d74; --line:#2a2830; --card:#1b1a1f; }} }}

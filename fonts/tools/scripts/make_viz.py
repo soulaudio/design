@@ -2,7 +2,7 @@
 
     python scripts/make_viz.py "PLAYER" ["SOUL PLAYER" ...] [--cap 18]
 
-Writes build/viz.html (one SVG per word) from build/glyphs.json — 1:1 with the
+Writes build/viz.html (one SVG per word) from build/glyphs.json, 1:1 with the
 actual model. Serve build/ and open viz.html.
 """
 import sys
@@ -18,7 +18,7 @@ from pipeline.config import load_config                      # noqa: E402
 
 # Standard spacing-test battery, adapted to a CAPS-ONLY face.
 # Method (Walter Tracy / a-plus-type / typetogether): set each glyph between
-# steady controls — H (straight) and O (round) — the whitespace left & right
+# steady controls, H (straight) and O (round), the whitespace left & right
 # should look equal. Then stress-test real pairs with mixed-shape words, and a
 # full all-caps pangram for overall texture.
 SUITE = [
@@ -77,7 +77,7 @@ section{{background:#fff;border:1px solid #ddd;border-radius:8px;margin:0 0 20px
 
 
 def make_validate(words, cap_mm=16.0, out="build/viz.html"):
-    """Per word: measured SVG + squint (blur) + upside-down — the three standard
+    """Per word: measured SVG + squint (blur) + upside-down, the three standard
     visual-gap validations side by side."""
     cfg = load_config(); data = load_tuned(cfg)
     blocks = []
@@ -87,9 +87,9 @@ def make_validate(words, cap_mm=16.0, out="build/viz.html"):
         fl = flip_uri(w, data, cfg)
         blocks.append(
             f'<section><div class="svgwrap">{svg}</div>'
-            f'<div class="val"><figure><img src="{sq}"><figcaption>SQUINT — look for an '
+            f'<div class="val"><figure><img src="{sq}"><figcaption>SQUINT, look for an '
             f'even grey band; dark clumps = too tight, light gaps = too loose</figcaption></figure>'
-            f'<figure><img src="{fl}"><figcaption>UPSIDE-DOWN — stops reading, exposes '
+            f'<figure><img src="{fl}"><figcaption>UPSIDE-DOWN, stops reading, exposes '
             f'uneven gaps as shape</figcaption></figure></div></section>')
     html = f"""<!doctype html><html><head><meta charset="utf-8">
 <title>validate · visual gaps</title><style>

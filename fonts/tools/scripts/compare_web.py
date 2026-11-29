@@ -1,6 +1,6 @@
 """Kerned browser comparison of Soulaudio Grit vs reference casual fonts.
 Usage: python scripts/compare_web.py '<json list of strings>' [capPx]
-Writes build/compare.html — each string rendered in all fonts at matched cap height.
+Writes build/compare.html, each string rendered in all fonts at matched cap height.
 """
 import sys
 import json

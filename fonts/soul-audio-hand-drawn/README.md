@@ -5,11 +5,11 @@ Audio marker lettering. Its natural dry-brush texture is kept from the source
 drawings; spacing and kerning are tuned optically. It sets the Soul Player
 wordmark.
 
-![glyphs](web/demo.html) — open `web/demo.html` for a live preview.
+![glyphs](web/demo.html), open `web/demo.html` for a live preview.
 
 ## Glyph set
 
-Uppercase **A–Z**, figures **0–9**, and punctuation **`. , - :`**. No lowercase —
+Uppercase **A–Z**, figures **0–9**, and punctuation **`. , - :`**. No lowercase,
 it's a caps face. Use `text-transform: uppercase`.
 
 ## Files
@@ -31,7 +31,7 @@ soul-audio-hand-drawn/
 ## Use on the web
 
 WOFF2 covers ~97%+ of browsers; WOFF adds the rest (~99%+). EOT and SVG fonts are
-omitted — obsolete. Copy `fonts/webfonts/*` to your site and use `web/stylesheet.css`:
+omitted, obsolete. Copy `fonts/webfonts/*` to your site and use `web/stylesheet.css`:
 
 ```css
 @font-face {

@@ -1,4 +1,4 @@
-"""Kerning tuner — evens how WORDS read by compressing the spread of adjacent
+"""Kerning tuner, evens how WORDS read by compressing the spread of adjacent
 nearest-gaps toward the corpus median. Diagonal pairs (big splits / collisions)
 are exactly what this pulls in; mid-range pairs are left alone.
 
@@ -20,7 +20,7 @@ from pipeline.vizkit import load_tuned, layout, pair_fit           # noqa: E402
 from pipeline.config import load_config, Config                   # noqa: E402
 from pipeline.spacing_metrics import CORPUS, word_evenness        # noqa: E402
 
-KCLAMP = 130.0    # max |kern| in font units — keeps corrections modest & safe
+KCLAMP = 130.0    # max |kern| in font units, keeps corrections modest & safe
 DEADZONE = 0.9    # mm; pairs this close to the median are left alone
 MIN_GAP = 3.8     # mm; never kern a pair tighter than this (no collisions)
 MAX_GAP = 7.8     # mm; nor looser than this

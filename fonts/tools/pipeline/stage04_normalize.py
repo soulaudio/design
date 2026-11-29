@@ -35,7 +35,7 @@ def normalize_all(traced: dict, glyph_pngs: dict, cfg: Config) -> dict:
         scales[ch] = cfg.cap_height / max(1, bbody[3] - bbody[1])
     target = M.median_slant(slants)  # common angle so the tilt reads as intentional
     # Pass 2: (optionally shear to the common angle), apply overshoot + sidebearings.
-    # Shearing is OFF by default — the drawn slant is already consistent and a
+    # Shearing is OFF by default, the drawn slant is already consistent and a
     # shape-biased per-glyph estimate over-rotates asymmetric glyphs. italic_angle
     # metadata below still records the median lean.
     glyphs = {}

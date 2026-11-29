@@ -92,7 +92,7 @@ def sidebearings_for(ch, cfg):
 
 
 def body_bbox(ink_u8):
-    """Bounding box of the glyph's main body — the union of its large components,
+    """Bounding box of the glyph's main body, the union of its large components,
     ignoring detached texture specks. Used for BOTH equal sizing (height) and
     baseline/cap alignment (so a stray speck can't define the baseline).
     Returns (x0, y0, x1, y1) in pixels.
@@ -138,10 +138,10 @@ def optical_sidebearings(ink_u8, scale, cfg, slant_tan=0.0):
     (capped at `space_depth`), averages it, and sets sidebearing =
     space_target - mean_inset. A flat-sided glyph (H) keeps the full target; a
     receding glyph (O, A, V, L, T) tucks in by however much whitespace its own
-    shape already contributes — so adjacent letters carry even *visual* gaps.
+    shape already contributes, so adjacent letters carry even *visual* gaps.
 
     The glyphs lean ~13 degrees, so the left/right edges are deslanted by
-    `slant_tan` before measuring — otherwise a straight italic stem reads as a
+    `slant_tan` before measuring, otherwise a straight italic stem reads as a
     receding edge and every glyph collapses to the floor.
 
     `ink_u8`: the source glyph bitmap (ink=0/white=255). `scale`: px->font-unit factor.
