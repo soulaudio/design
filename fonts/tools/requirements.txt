@@ -1,0 +1,7 @@
+pymupdf==1.27.2.3
+pillow==13.0.0
+numpy
+fonttools==4.61.1
+potracer==0.0.4
+brotli
+pytest

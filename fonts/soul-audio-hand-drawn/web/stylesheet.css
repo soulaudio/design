@@ -1,0 +1,19 @@
+/* Soul Audio Hand Drawn — bulletproof @font-face (WOFF2 + WOFF; EOT/SVG obsolete).
+   Caps-only display face: uppercase at render time. */
+@font-face {
+  font-family: "SoulAudioHandDrawn";
+  src: url("../fonts/webfonts/SoulAudioHandDrawn-Regular.woff2") format("woff2"),
+       url("../fonts/webfonts/SoulAudioHandDrawn-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Preload above-the-fold (crossorigin required even same-origin):
+   <link rel="preload" href="SoulAudioHandDrawn-Regular.woff2" as="font" type="font/woff2" crossorigin> */
+.wordmark {
+  font-family: "SoulAudioHandDrawn", system-ui, sans-serif;
+  text-transform: uppercase;   /* no lowercase glyphs */
+  font-weight: 400;
+  font-synthesis: none;        /* single weight, no faux styles */
+  letter-spacing: 0;           /* the font carries its own optical spacing */
+}

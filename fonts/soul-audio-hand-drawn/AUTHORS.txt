@@ -1,0 +1,5 @@
+# This is the list of authors of the Soul Audio Hand Drawn font software,
+# for copyright purposes. Contact: hello@soulaudio.co
+
+datadir s.r.o. (SoulAudio)
+Sebastian Stupak <sebastian.stupak@datadir.co>
