@@ -1,6 +1,6 @@
 # Logo
 
-The SoulAudio brand mark — a hand-drawn waveform emblem, same marker aesthetic as
+The Soul Audio brand mark — a hand-drawn waveform emblem, same marker aesthetic as
 the [Soul Audio Hand Drawn](../fonts/soul-audio-hand-drawn/) font. It sits beside
 the wordmark in the Soul Player lockup.
 

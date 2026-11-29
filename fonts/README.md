@@ -1,6 +1,6 @@
 # Fonts
 
-SoulAudio's typefaces and the tooling that builds them.
+Soul Audio's typefaces and the tooling that builds them.
 
 ## Families
 

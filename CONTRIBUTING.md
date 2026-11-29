@@ -1,6 +1,6 @@
 # Contributing
 
-How to work on SoulAudio's design assets (today: the fonts).
+How to work on Soul Audio's design assets (today: the fonts).
 
 ## Repo layout
 

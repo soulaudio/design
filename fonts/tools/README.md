@@ -1,6 +1,6 @@
 # fonts/tools
 
-The build system for SoulAudio's fonts. One Python pipeline that turns the SVG
+The build system for Soul Audio's fonts. One Python pipeline that turns the SVG
 design sources into OTF / TTF / WOFF2 / WOFF, plus a spacing test/visualize/tune
 suite.
 

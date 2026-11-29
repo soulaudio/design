@@ -1,16 +1,26 @@
-# SoulAudio Design
+<!-- Theme-aware mark via GitHub's #gh-*-mode-only fragments on same-repo (markdown)
+     images: GitHub hides the non-matching one with CSS keyed on its OWN theme
+     (data-color-mode), so it also works in fingerprint-resistant browsers (LibreWolf,
+     Tor) that force prefers-color-scheme to light. Same-repo images are proxied, so
+     there is no muted fallback tile and the hide actually applies (an absolute URL in
+     an HTML <img> gets neither). The marks are pre-sized (markdown can't resize); the
+     source lives in logo/. -->
+![Soul Audio Design](docs/soul-mark-dark.png#gh-dark-mode-only)
+![Soul Audio Design](docs/soul-mark-light.png#gh-light-mode-only)
 
-Design assets for SoulAudio — type, and whatever comes next.
+# Soul Audio Design
+
+Design assets for Soul Audio — the brand mark, type, and whatever comes next.
 
 ## Contents
 
-- **[`logo/`](logo/)** — the SoulAudio brand mark (SVG + PNG + Affinity source).
+- **[`logo/`](logo/)** — the Soul Audio brand mark (SVG + PNG + Affinity source).
 - **[`fonts/`](fonts/)** — type.
   - **[`soul-audio-hand-drawn/`](fonts/soul-audio-hand-drawn/)** — the hand-drawn
     marker display face used in the Soul Player wordmark. Ships OTF, TTF, WOFF2,
     and WOFF plus a ready-to-use web kit.
   - **[`tools/`](fonts/tools/)** — the Python build pipeline (SVG → fonts) and the
-    spacing test/visualize/tune tooling.
+    spacing test / visualize / tune suite.
 
 ## Build
 
